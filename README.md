@@ -73,59 +73,42 @@ Colors are generated using **HSV to RGB conversion** with:
 - Hue shifts along the trail for gradient effect
 - Alpha blending for trail fade-out effect
 
-## Building
+## Installation & Running
 
 ### Requirements
-- Windows 11
-- Visual Studio 2022 (Community Edition or higher)
-- Windows 10+ SDK
+- **Windows 11** (or Windows 10 with Direct2D support)
+- Modern graphics card with Direct2D support
+- ~2-3 MB disk space
 
-### Build Steps
+### Quick Start
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/mikeoverbay/sperm-screensaver.git
-   ```
+1. **Download** `Project1.exe` from the [Releases](https://github.com/mikeoverbay/sperm-screensaver/releases) page
+2. **Double-click** the executable to run
+3. **Exit** by pressing ESC, clicking, or pressing any key
 
-2. Open in Visual Studio:
-   ```
-   C:\path\to\sperm-screensaver\Cluster.sln
-   ```
+### Running from Command Line
 
-3. Select **Release | x64** configuration
-
-4. Build:
-   ```
-   Ctrl+Shift+B
-   ```
-
-5. Output:
-   ```
-   C:\path\to\sperm-screensaver\x64\Release\Project1.exe
-   ```
-
-## Running
-
-**As a Standalone App:**
 ```bash
 C:\path\to\Project1.exe
 ```
 
-**Fullscreen Screensaver:**
-- Double-click the executable
-- Fills entire screen
-- Exit with ESC, click, or any key
+The application will:
+- Launch in fullscreen mode
+- Display 200 animated sperm cells
+- Run at 60 FPS
+- Fill your entire primary monitor
 
-## File Structure
+## About the Source Code
 
-```
-sperm-screensaver/
-├── main.cpp              # Core implementation
-├── Header.h              # Data structures & declarations
-├── Project1.vcxproj      # Visual Studio project
-├── Cluster.sln           # Solution file
-└── README.md             # This file
-```
+This repository contains the **compiled executable** (`Project1.exe`) as the primary distribution.
+
+**Source files** (for developers interested in building/modifying):
+- `main.cpp` - Core implementation (200 worms, rendering, physics)
+- `Header.h` - Data structures (Point, Worm) and function declarations
+- `Project1.vcxproj` - Visual Studio 2022 project configuration
+- `Cluster.sln` - Solution file
+
+**Note:** To build from source, you'll need Visual Studio 2022 and the Windows 10+ SDK installed.
 
 ## Performance Metrics
 
@@ -138,17 +121,19 @@ sperm-screensaver/
 | Head Diameter | 10 pixels |
 | Memory Usage | ~2-3 MB |
 
-## Customization
+## Customization (For Developers)
 
-You can easily customize the screensaver by modifying constants in `main.cpp`:
+To customize the animation, modify constants in `main.cpp` and rebuild:
 
 ```cpp
 const int NUM_WORMS = 200;      // Number of sperm cells
 const int TRAIL_LENGTH = 50;    // Points per trail
 
 // In InitializeWorms():
-float speed = 2.0f + (rand() % 30) / 10.0f;  // Speed range
+float speed = 2.0f + (rand() % 30) / 10.0f;  // Speed range (2-5 px/frame)
 ```
+
+Then rebuild in Visual Studio (Ctrl+Shift+B) with Release | x64 configuration.
 
 ## Known Limitations
 
